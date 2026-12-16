@@ -1,0 +1,15 @@
+{
+  "originHash" : "91817942461467f0d208e909685c79a328f55bbb9d0c7bb76fcb33b5764d889c",
+  "pins" : [
+    {
+      "identity" : "swift-package-manager-google-user-messaging-platform",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git",
+      "state" : {
+        "revision" : "13b248eaa73b7826f0efb1bcf455e251d65ecb1b",
+        "version" : "3.1.0"
+      }
+    }
+  ],
+  "version" : 3
+}
