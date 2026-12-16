@@ -93,7 +93,7 @@ is issued by DecenterAds; `serverURL` is your SSP base URL (https in Release bui
 import DecenterAds
 
 DecenterAds.debugLogging = true // console logs while integrating
-DecenterAds.start(appKey: "your-app-key", serverURL: URL(string: "https://ssp.decenterads.com")!)
+DecenterAds.start(appKey: "your-app-key", serverURL: URL(string: "https://sdk.dcntr-ads.com")!)
 ```
 
 `start` returns `false` and logs the reason when it refuses to run (app extension, App Clip,
@@ -242,7 +242,7 @@ reloads. Set `appKey` and `serverURL` in `Demo/DecenterAdsDemo/DecenterAdsDemoAp
 
 ## Support
 
-Bugs and feature requests: GitHub Issues. Integration questions: sdk@decenterads.com.
+Bugs and feature requests: GitHub Issues. Integration questions: support@decenterads.com.
 
 ## License
 

@@ -4,7 +4,7 @@ Pod::Spec.new do |s|
   s.summary      = 'decenterads ad SDK for iOS: banner, interstitial, video, rewarded, ad pods, audio, native.'
   s.homepage     = 'https://github.com/decenterads/decenterads-sdk-ios'
   s.license      = { :type => 'MIT', :file => 'LICENSE' }
-  s.author       = { 'decenterads' => 'sdk@decenterads.com' }
+  s.author       = { 'decenterads' => 'support@decenterads.com' }
   s.source       = { :git => 'https://github.com/decenterads/decenterads-sdk-ios.git', :tag => "v#{s.version}" }
   s.platform     = :ios, '14.0'
   s.swift_version = '5.9'
