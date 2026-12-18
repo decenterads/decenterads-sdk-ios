@@ -7,7 +7,7 @@
 	<key>NSPrivacyTrackingDomains</key>
 	<array>
 		<!-- the SSP's tracking hostname: ad requests with the IDFA go only here, so iOS blocks them without ATT consent -->
-		<string>track.decenterads.com</string>
+		<string>track.dcntr-ads.com</string>
 	</array>
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>

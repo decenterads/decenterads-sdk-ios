@@ -55,7 +55,7 @@ final class PodTests: XCTestCase {
 }
 
 final class DoctorTests: XCTestCase {
-    private func input(started: Bool = true, server: String = "https://ssp.decenterads.com", tracking: String? = "https://track.decenterads.com",
+    private func input(started: Bool = true, server: String = "https://sdk.dcntr-ads.com", tracking: String? = "https://track.dcntr-ads.com",
                        skan: Int = 3, privacy: PrivacySignals = PrivacySignals(gdpr: nil, consent: nil, usPrivacy: nil, gpp: nil, gppSid: nil, coppa: false),
                        remote: RemoteConfig = RemoteConfig(), serverStatus: Int? = 200, serverError: String? = nil) -> DoctorInput {
         DoctorInput(started: started, refusal: started ? nil : "the server must be https", appKey: started ? "my-app" : nil,

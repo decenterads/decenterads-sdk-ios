@@ -70,7 +70,7 @@ struct DoctorInput {
 
 enum Doctor {
     /// The tracking host listed in the SDK's PrivacyInfo.xcprivacy (NSPrivacyTrackingDomains).
-    static let trackingDomain = "track.decenterads.com"
+    static let trackingDomain = "track.dcntr-ads.com"
 
     static func evaluate(_ i: DoctorInput) -> [DecenterAdsDoctorCheck] {
         var out: [DecenterAdsDoctorCheck] = []

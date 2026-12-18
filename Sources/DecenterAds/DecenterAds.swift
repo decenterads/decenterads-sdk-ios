@@ -4,7 +4,10 @@ import Foundation
 public enum DecenterAds {
     /// Goes to OpenRTB `imp.displaymanager` / `displaymanagerver`.
     public static let name = "decenterads"
-    public static let version = "1.0.0"
+    public static let version = "1.0.1"
+
+    /// DecenterAds SSP base URL; `start` uses it when called without a `serverURL`.
+    public static let defaultServerURL = URL(string: "https://sdk.dcntr-ads.com")!
 
     /// Prints requests, responses and tracker calls to the console.
     /// The SSP admin can also switch it on remotely for an app (`logLevel: debug`).
@@ -20,6 +23,9 @@ public enum DecenterAds {
 
     static private(set) var config: Config?
 
+    /// Whether `start` has run and was accepted. Ad requests fail with `notStarted` (1000) until this is true.
+    public static var isStarted: Bool { config != nil }
+
     struct Config {
         let appKey: String
         let serverURL: URL
@@ -28,7 +34,7 @@ public enum DecenterAds {
 
     /// - Parameters:
     ///   - appKey: app key issued by the SSP
-    ///   - serverURL: SSP base URL. Must be https; plain http works only in Debug builds.
+    ///   - serverURL: SSP base URL, `defaultServerURL` by default. Must be https; plain http works only in Debug builds.
     ///   - trackingURL: the SSP's tracking hostname, listed in NSPrivacyTrackingDomains. Requests that carry the
     ///     IDFA go only there, so iOS blocks them when the user has not allowed tracking. Without it the SDK
     ///     never sends the IDFA in Release builds (contextual ads only).
@@ -36,7 +42,7 @@ public enum DecenterAds {
     ///   with code 1000.
     @MainActor
     @discardableResult
-    public static func start(appKey: String, serverURL: URL, trackingURL: URL? = nil) -> Bool {
+    public static func start(appKey: String, serverURL: URL = defaultServerURL, trackingURL: URL? = nil) -> Bool {
         if let reason = hostRefusal(bundle: .main) {
             print("[DecenterAds] not started: \(reason)")
             refusal = reason

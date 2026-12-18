@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.1] - 2026-12-18
+
+### Added
+- `DecenterAds.isStarted` reports whether the SDK has been initialized.
+
+### Changed
+- `start` no longer requires a `serverURL`. It defaults to the DecenterAds server
+  (`https://sdk.dcntr-ads.com`); pass one only to point the SDK elsewhere.
+
 ## [1.0.0] - 2026-12-01
 
 First public release.

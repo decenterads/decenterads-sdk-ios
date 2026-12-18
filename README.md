@@ -3,7 +3,7 @@
 ![Platform](https://img.shields.io/badge/platform-iOS%2014%2B-lightgrey)
 ![Swift](https://img.shields.io/badge/Swift-5.9-orange)
 ![SPM](https://img.shields.io/badge/SwiftPM-compatible-brightgreen)
-![CocoaPods](https://img.shields.io/badge/CocoaPods-~%3E%201.0.0-brightgreen)
+![CocoaPods](https://img.shields.io/badge/CocoaPods-~%3E%201.0.1-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 Ad SDK for iOS. Banners (with refresh), interstitials, video, rewarded video, video ad
@@ -66,7 +66,7 @@ Or in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/decenterads/decenterads-sdk-ios.git", from: "1.0.0")
+    .package(url: "https://github.com/decenterads/decenterads-sdk-ios.git", from: "1.0.1")
 ]
 ```
 
@@ -77,7 +77,7 @@ platform :ios, '14.0'
 use_frameworks!
 
 target 'YourApp' do
-  pod 'DecenterAds', '~> 1.0.0'
+  pod 'DecenterAds', '~> 1.0.1'
   pod 'DecenterAds/Consent' # optional, Google UMP consent form
 end
 ```
@@ -87,13 +87,14 @@ Run `pod install`.
 ## Quick start
 
 Call `start` once, e.g. in `application(_:didFinishLaunchingWithOptions:)`. The `appKey`
-is issued by DecenterAds; `serverURL` is your SSP base URL (https in Release builds).
+is issued by DecenterAds. The SDK talks to the DecenterAds server by default; pass a
+`serverURL` only to point it elsewhere (https in Release builds).
 
 ```swift
 import DecenterAds
 
 DecenterAds.debugLogging = true // console logs while integrating
-DecenterAds.start(appKey: "your-app-key", serverURL: URL(string: "https://sdk.dcntr-ads.com")!)
+DecenterAds.start(appKey: "your-app-key")
 ```
 
 `start` returns `false` and logs the reason when it refuses to run (app extension, App Clip,
