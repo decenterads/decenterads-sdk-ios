@@ -3,7 +3,7 @@ import Foundation
 /// Entry point. Call `DecenterAds.start(appKey:serverURL:)` once, e.g. in `application(_:didFinishLaunchingWithOptions:)`.
 public enum DecenterAds {
     /// Goes to OpenRTB `imp.displaymanager` / `displaymanagerver`.
-    public static let name = "decenterads"
+    public static let name = "dcntrads"
     public static let version = "1.0.1"
 
     /// DecenterAds SSP base URL; `start` uses it when called without a `serverURL`.
